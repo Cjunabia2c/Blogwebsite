@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Sign Up</title>
+    <style>
+        /* Reset */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f8fa;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #2e3a59;
+        }
+
+        form {
+            background-color: #ffffff;
+            padding: 2rem 2.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(46, 58, 89, 0.15);
+            width: 340px;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        h2 {
+            font-weight: 600;
+            margin: 0 0 1rem 0;
+            color: #2e3a59;
+            text-align: center;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 1rem 0;
+        }
+
+        li.error {
+            background-color: #f8d7da;
+            border: 1px solid #f1aeb5;
+            padding: 0.6rem 1rem;
+            border-radius: 6px;
+            color: #842029;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+        }
+
+        li.success {
+            background-color: #d1e7dd;
+            border: 1px solid #a3cfbb;
+            padding: 0.6rem 1rem;
+            border-radius: 6px;
+            color: #0f5132;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+        }
+
+        li.info {
+            background-color: #cff4fc;
+            border: 1px solid #a6e1ec;
+            padding: 0.6rem 1rem;
+            border-radius: 6px;
+            color: #055160;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            color: #4a5a7a;
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            padding: 0.55rem 0.75rem;
+            border: 1.5px solid #cbd3df;
+            border-radius: 6px;
+            font-size: 1rem;
+            color: #2e3a59;
+            background-color: #f9fbfd;
+            transition: border-color 0.3s ease;
+            width: 100%;
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            border-color: #506dad;
+            outline: none;
+            background-color: #ffffff;
+        }
+
+        input[type="submit"] {
+            background-color: #506dad;
+            border: none;
+            padding: 0.75rem 0;
+            border-radius: 7px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #f9fbfd;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            box-shadow: 0 3px 8px rgba(80, 109, 173, 0.45);
+            width: 100%;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #3f5aa6;
+            box-shadow: 0 4px 12px rgba(63, 90, 166, 0.6);
+        }
+
+        .bottom-text {
+            margin-top: 0.8rem;
+            text-align: center;
+            font-weight: 500;
+            color: #4a5a7a;
+            font-size: 1rem;
+        }
+
+        .bottom-text a {
+            color: #506dad;
+            text-decoration: underline;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .bottom-text a:hover {
+            color: #3f5aa6;
+        }
+    </style>
+</head>
+<body>
+    <form action="{{ url_for('signup') }}" method="post">
+        <h2>Sign Up</h2>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <ul>
+            {% for category, message in messages %}
+                <li class="{{ category }}">{{ message }}</li>
+            {% endfor %}
+            </ul>
+        {% endif %}
+        {% endwith %}
+
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required placeholder="Enter username" />
+        
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required placeholder="Enter password" />
+
+        <input type="submit" value="Sign Up" />
+
+        <p class="bottom-text">Already have an account? <a href="{{ url_for('login') }}">Log in here</a>.</p>
+    </form>
+</body>
+</html>

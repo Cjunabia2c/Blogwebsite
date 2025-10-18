@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Home</title>
+    <style>
+        /* Reset */
+        * {
+            box-sizing: border-box;
+        }
+
+        body.home {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f8fa;
+            margin: 0;
+            min-height: 100vh;
+            color: #2e3a59;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        h1 {
+            font-weight: 600;
+            font-size: 2.4rem;
+            margin-bottom: 1rem;
+            color: #2e3a59;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 1.5rem;
+            max-width: 400px;
+            width: 100%;
+        }
+
+        li.error {
+            background-color: #f8d7da;
+            border: 1px solid #f1aeb5;
+            padding: 0.6rem 1rem;
+            border-radius: 6px;
+            color: #842029;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+        }
+
+        li.success {
+            background-color: #d1e7dd;
+            border: 1px solid #a3cfbb;
+            padding: 0.6rem 1rem;
+            border-radius: 6px;
+            color: #0f5132;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+        }
+
+        li.info {
+            background-color: #cff4fc;
+            border: 1px solid #a6e1ec;
+            padding: 0.6rem 1rem;
+            border-radius: 6px;
+            color: #055160;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+        }
+
+        p {
+            font-weight: 500;
+            color: #4a5a7a;
+            font-size: 1.1rem;
+        }
+
+        a {
+            color: #506dad;
+            text-decoration: underline;
+            font-weight: 600;
+            margin: 0 0.8rem;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: #3f5aa6;
+        }
+    </style>
+</head>
+<body class="home">
+    <h1>Welcome to the blog diary</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        <ul>
+        {% for category, message in messages %}
+            <li class="{{ category }}">{{ message }}</li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+    {% endwith %}
+
+    <p>
+        <a href="{{ url_for('login') }}">Login</a> | 
+        <a href="{{ url_for('signup') }}">Sign Up</a>
+    </p>
+</body>
+</html>

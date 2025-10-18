@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Blog Diary - Dashboard</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f8fa;
+            color: #2e3a59;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 2rem 3rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(46, 58, 89, 0.15);
+            text-align: center;
+            max-width: 400px;
+        }
+        h1 {
+            margin-bottom: 1rem;
+            font-weight: 700;
+            color: #506dad;
+        }
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            color: #4a5a7a;
+        }
+        a.logout-btn {
+            display: inline-block;
+            padding: 0.6rem 1.4rem;
+            background-color: #506dad;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+        a.logout-btn:hover {
+            background-color: #3f5aa6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome to Blog Diary</h1>
+        <p>You can share your thoughts here.</p>
+        <a class="logout-btn" href="{{ url_for('logout') }}">Logout</a>
+    </div>
+</body>
+</html>
